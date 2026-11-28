@@ -81,6 +81,7 @@ const de = {
     heroAlt: 'Bánh mì mit Hähnchen, eingelegtem Gemüse, Gurke, Koriander und Chili auf einem Teller',
     categoriesTitle: 'Unsere Speisekarte',
     locationsTitle: 'Standorte',
+    visitTitle: 'Besuch uns',
     locationsText: 'Finde deinen nächsten Anthony Bánh Mì.',
     locationsCta: 'Standortfinder',
     aboutTitle: 'Über uns',
@@ -172,7 +173,7 @@ const de = {
     services: {
       maps: {
         name: 'Google Maps (Karte)',
-        text: 'Zeigt die Karte auf der Seite „Standorte“. Dabei werden Daten wie deine IP-Adresse an Google übertragen, und Google kann Cookies setzen.',
+        text: 'Zeigt die Karte auf der Startseite und der Seite „Standorte“. Dabei werden Daten wie deine IP-Adresse an Google übertragen, und Google kann Cookies setzen.',
       },
     },
     embed: {
@@ -274,6 +275,7 @@ const en: Dict = {
     heroAlt: 'Chicken bánh mì with pickled vegetables, cucumber, coriander and chilli on a plate',
     categoriesTitle: 'Our menu',
     locationsTitle: 'Locations',
+    visitTitle: 'Visit us',
     locationsText: 'Find your nearest Anthony Bánh Mì.',
     locationsCta: 'Store finder',
     aboutTitle: 'About us',
@@ -365,7 +367,7 @@ const en: Dict = {
     services: {
       maps: {
         name: 'Google Maps (map)',
-        text: 'Shows the map on the locations page. Data such as your IP address is sent to Google, and Google may set cookies.',
+        text: 'Shows the map on the home and locations pages. Data such as your IP address is sent to Google, and Google may set cookies.',
       },
     },
     embed: {

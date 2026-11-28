@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import Button from '../components/Button.astro';
 import CategoryTile from '../components/CategoryTile.astro';
 import FeatureCard from '../components/FeatureCard.astro';
+import LocationCard from '../components/LocationCard.astro';
 import Icon, { type IconName } from '../components/Icon.astro';
 import { image, locations, site, visibleCategories } from '../data';
 import { telHref } from '../lib/format';
@@ -20,6 +21,8 @@ const t = useT(lang);
 const hero = image('banhmi-haehnchen');
 // Schnellzugriff im Hero: nur, was in den Daten steht (Route vom ersten Standort mit Kartenlink).
 const routeUrl = locations.find((l) => l.mapUrl)?.mapUrl ?? null;
+// Ein Standort: Adresse, Zeiten und Karte direkt auf der Startseite. Ab zwei Standorten wieder die Kachel zum Standortfinder.
+const singleLocation = locations.length === 1 ? locations[0] : null;
 const og = await getImage({ src: hero, width: 1024, format: 'jpg' });
 
 const categoryIcons: Record<string, IconName> = {
@@ -125,16 +128,31 @@ const valueIcons: Record<keyof typeof t.home.values, IconName> = {
     </div>
   </section>
 
+  {
+    singleLocation && (
+      <section class="section location-section" aria-labelledby={singleLocation.id + '-titel'}>
+        <div class="container">
+          <p class="eyebrow">{t.home.visitTitle}</p>
+          <LocationCard location={singleLocation} {lang} headingId={singleLocation.id + '-titel'} />
+        </div>
+      </section>
+    )
+  }
+
   <section class="section features-section">
     <div class="container features">
-      <FeatureCard
-        variant="inverse"
-        icon="pin"
-        title={t.home.locationsTitle}
-        text={t.home.locationsText}
-        cta={t.home.locationsCta}
-        href={href('locations', lang)}
-      />
+      {
+        !singleLocation && (
+          <FeatureCard
+            variant="inverse"
+            icon="pin"
+            title={t.home.locationsTitle}
+            text={t.home.locationsText}
+            cta={t.home.locationsCta}
+            href={href('locations', lang)}
+          />
+        )
+      }
       <FeatureCard
         variant="plain"
         title={t.home.aboutTitle}
@@ -311,8 +329,13 @@ const valueIcons: Record<keyof typeof t.home.values, IconName> = {
     }
   }
 
-  .features-section {
+  .features-section,
+  .location-section {
     padding-top: 0;
+  }
+
+  .location-section .eyebrow {
+    margin-bottom: var(--space-sm);
   }
 
   .features {

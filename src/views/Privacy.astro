@@ -87,7 +87,7 @@ const n = (key: string) => order.indexOf(key) + 1;
               <h2>{n('consent')}. Einwilligung und Widerruf</h2>
               <p>
                 Optionale Dienste laden wir erst, wenn du einwilligst. Derzeit ist das Google Maps (Karte, siehe Abschnitt{' '}
-                {n('maps')}). Du willigst ein, indem du auf der Seite „Standorte“ auf „Einwilligen und Karte laden“ klickst
+                {n('maps')}). Du willigst ein, indem du auf der Startseite oder der Seite „Standorte“ auf „Einwilligen und Karte laden“ klickst
                 oder in den „Cookie-Einstellungen“ die Auswahl speicherst. Rechtsgrundlage ist deine Einwilligung (Art. 6
                 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG).
               </p>
@@ -107,7 +107,7 @@ const n = (key: string) => order.indexOf(key) + 1;
 
               <h2>{n('maps')}. Google Maps (Karte)</h2>
               <p>
-                Auf der Seite „Standorte“ können wir eine Karte von Google Maps einbetten. Anbieter ist die Google Ireland
+                Auf der Startseite und der Seite „Standorte“ können wir eine Karte von Google Maps einbetten. Anbieter ist die Google Ireland
                 Limited, Gordon House, Barrow Street, Dublin 4, Irland (Muttergesellschaft: Google LLC, USA). Die Karte
                 laden wir erst, wenn du eingewilligt hast.
               </p>
@@ -135,7 +135,7 @@ const n = (key: string) => order.indexOf(key) + 1;
           Irland). Dann gelten die Datenschutzbestimmungen von Google.{' '}
           {
             maps
-              ? `Die Karte auf der Seite „Standorte“ wird nur nach deiner Einwilligung geladen (Abschnitt ${n('maps')}). Bewertungen oder andere Google-Skripte binden wir nicht in diese Seite ein.`
+              ? `Die Karte auf der Startseite und der Seite „Standorte“ wird nur nach deiner Einwilligung geladen (Abschnitt ${n('maps')}). Bewertungen oder andere Google-Skripte binden wir nicht in diese Seite ein.`
               : 'Wir binden keine Karten, Bewertungen oder Google-Skripte in diese Seite ein.'
           }
         </p>
@@ -187,7 +187,7 @@ const n = (key: string) => order.indexOf(key) + 1;
           {
             maps && (
               <li>
-                The map of Google Maps on the locations page loads only after your consent. Data such as your IP address is then sent to Google (Google Ireland Limited, Dublin; possibly the USA), and Google may set cookies. You can withdraw your consent at any time with effect for the future via “Cookie settings” in the footer; the map then disappears. Your choice is stored only in your browser (local storage, 6 months) and is not sent to a server (Art. 6(1)(a) GDPR, section 25 TDDDG).
+                The Google Maps map on the home and locations pages loads only after your consent. Data such as your IP address is then sent to Google (Google Ireland Limited, Dublin; possibly the USA), and Google may set cookies. You can withdraw your consent at any time with effect for the future via “Cookie settings” in the footer; the map then disappears. Your choice is stored only in your browser (local storage, 6 months) and is not sent to a server (Art. 6(1)(a) GDPR, section 25 TDDDG).
               </li>
             )
           }
