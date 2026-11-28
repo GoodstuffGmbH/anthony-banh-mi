@@ -12,14 +12,16 @@ import { useT } from '../i18n/ui';
 interface Props {
   location: LocationT;
   lang: Lang;
+  // Für aria-labelledby einer umgebenden Section (Startseite).
+  headingId?: string;
 }
 
-const { location: l, lang } = Astro.props;
+const { location: l, lang, headingId } = Astro.props;
 const t = useT(lang);
 ---
 
 <article class="location" id={l.id}>
-  <h2>{l.name ?? <Placeholder text="Name des Standorts" />}</h2>
+  <h2 id={headingId}>{l.name ?? <Placeholder text="Name des Standorts" />}</h2>
 
   <div class="facts">
     <section>
