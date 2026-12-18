@@ -8,10 +8,9 @@ interface Props {
   label: string;
   imageKey: string | null;
   fallbackIcon: IconName;
-  photoSoon: string;
 }
 
-const { href, label, imageKey, fallbackIcon, photoSoon } = Astro.props;
+const { href, label, imageKey, fallbackIcon } = Astro.props;
 ---
 
 <a class="tile" href={href}>
@@ -29,7 +28,6 @@ const { href, label, imageKey, fallbackIcon, photoSoon } = Astro.props;
     ) : (
       <span class="media empty">
         <Icon name={fallbackIcon} size={40} />
-        <span class="soon">{photoSoon}</span>
       </span>
     )
   }
@@ -65,15 +63,8 @@ const { href, label, imageKey, fallbackIcon, photoSoon } = Astro.props;
   .empty {
     display: grid;
     place-content: center;
-    justify-items: center;
-    gap: var(--space-xs);
     background: var(--color-inverse);
     color: var(--color-accent-on-inverse);
-  }
-
-  .soon {
-    font-size: var(--fs-small);
-    color: var(--cream-200);
   }
 
   .caption {
