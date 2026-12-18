@@ -6,7 +6,7 @@ const de = {
   meta: {
     homeTitle: 'Anthony Bánh Mì – Vietnamesische Sandwiches & Kaffee',
     homeDescription:
-      'Anthony Bánh Mì: frische Zutaten, authentische Aromen und moderne Café-Kultur. Speisekarte, Standorte und Kontakt.',
+      'Bánh mì im Baguette von Elias Boulanger und vietnamesischer Kaffee bei Anthony Bánh Mì in der Dresdner Neustadt.',
   },
   seo: {
     menu: {
@@ -69,15 +69,11 @@ const de = {
     cookies: 'Cookie-Einstellungen',
   },
   home: {
-    eyebrow: 'Vietnamese Sandwich House',
-    title: ['Ehrlich.', 'Vietnamesisch.', 'Besonders.'],
-    lead: 'Frische Zutaten, authentische Aromen und moderne Café-Kultur. Willkommen bei Anthony Bánh Mì.',
-    cta: 'Speisekarte entdecken',
-    actionsLabel: 'Schnellzugriff',
-    route: 'Route planen',
-    call: 'Anrufen',
-    inquiry: 'Anfrage stellen',
-    inquirySubject: 'Anfrage',
+    eyebrow: 'Dresdner Neustadt',
+    title: 'Bánh mì & vietnamesischer Kaffee',
+    lead: 'Dein Bánh mì belegen wir auf Bestellung im Baguette von Elias Boulanger. Dazu gibt’s Cà Phê Muối, vietnamesischen Kaffee mit gesalzener Sahnecreme.',
+    cta: 'Speisekarte ansehen',
+    route: 'Anfahrt',
     heroAlt: 'Bánh mì mit Hähnchen, eingelegtem Gemüse, Gurke, Koriander und Chili auf einem Teller',
     categoriesTitle: 'Unsere Speisekarte',
     locationsTitle: 'Standorte',
@@ -103,8 +99,7 @@ const de = {
   },
   menu: {
     title: 'Speisekarte',
-    lead: 'Bánh mì, Kaffee und mehr.',
-    photoSoon: 'Foto folgt',
+    lead: 'Vietnamesische Baguettes, Kaffee und hausgemachte Drinks.',
     price: 'Preis',
     priceNote: 'Alle Preise in Euro inkl. MwSt.',
     allergens: 'Allergene und Zusatzstoffe',
@@ -200,7 +195,7 @@ const en: Dict = {
   meta: {
     homeTitle: 'Anthony Bánh Mì – Vietnamese Sandwich House',
     homeDescription:
-      'Anthony Bánh Mì: fresh ingredients, authentic flavours and modern café culture. Menu, locations and contact.',
+      'Bánh mì on baguettes from Elias Boulanger and Vietnamese coffee at Anthony Bánh Mì in Dresden Neustadt.',
   },
   seo: {
     menu: {
@@ -263,15 +258,11 @@ const en: Dict = {
     cookies: 'Cookie settings',
   },
   home: {
-    eyebrow: 'Vietnamese Sandwich House',
-    title: ['Honest.', 'Vietnamese.', 'Special.'],
-    lead: 'Fresh ingredients, authentic flavours and modern café culture. Welcome to Anthony Bánh Mì.',
-    cta: 'Discover the menu',
-    actionsLabel: 'Quick actions',
-    route: 'Get directions',
-    call: 'Call us',
-    inquiry: 'Send an inquiry',
-    inquirySubject: 'Inquiry',
+    eyebrow: 'Dresden Neustadt',
+    title: 'Bánh mì & Vietnamese coffee',
+    lead: 'We make your bánh mì to order on a baguette from Elias Boulanger. Try it with Cà Phê Muối, Vietnamese coffee topped with salted cream.',
+    cta: 'View menu',
+    route: 'Find us',
     heroAlt: 'Chicken bánh mì with pickled vegetables, cucumber, coriander and chilli on a plate',
     categoriesTitle: 'Our menu',
     locationsTitle: 'Locations',
@@ -297,8 +288,7 @@ const en: Dict = {
   },
   menu: {
     title: 'Menu',
-    lead: 'Bánh mì, coffee and more.',
-    photoSoon: 'Photo coming soon',
+    lead: 'Vietnamese baguettes, coffee and house-made drinks.',
     price: 'Price',
     priceNote: 'All prices in euros incl. VAT.',
     allergens: 'Allergens and additives',

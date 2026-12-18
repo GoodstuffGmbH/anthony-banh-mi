@@ -17,21 +17,24 @@ test('site.json entspricht dem Schema', () => {
   assert.doesNotThrow(() => Site.parse(site));
 });
 
-test('Speisekarte hat die fünf Kategorien aus dem Entwurf', () => {
+test('Speisekarte führt Bánh mì gemeinsam und behält die übrigen Kategorien', () => {
   const ids = Menu.parse(menu).categories.map((c) => c.id);
-  assert.deepEqual(ids, ['snacks-lunch', 'vegan-vegetarisch', 'kaffee-getraenke', 'fruehstueck', 'kuchen-desserts']);
+  assert.deepEqual(ids, ['snacks-lunch', 'kaffee-getraenke', 'fruehstueck', 'kuchen-desserts']);
 });
 
 const allItems = (m) => m.categories.flatMap((c) => [...c.items, ...c.groups.flatMap((g) => g.items)]);
 
 test('Alle fünf Bánh mì der Karte haben Preis und Beschreibung', () => {
-  const items = Object.fromEntries(allItems(Menu.parse(menu)).map((i) => [i.id, i]));
+  const { items: sandwiches } = Menu.parse(menu).categories[0];
+  const items = Object.fromEntries(sandwiches.map((i) => [i.id, i]));
   const card = { 'banh-mi-schwein': 7.9, 'banh-mi-haehnchen': 7.5, 'banh-mi-tofu': 6.5, 'banh-mi-ei': 6.9, 'banh-mi-sua': 3.9 };
   for (const [id, amount] of Object.entries(card)) {
     assert.ok(items[id], `${id} fehlt`);
     assert.deepEqual(items[id].prices, [{ amount }], id);
     assert.ok(items[id].description, `${id} ohne Beschreibung`);
   }
+  assert.deepEqual(items['banh-mi-tofu'].tags, ['vegan']);
+  assert.deepEqual(items['banh-mi-ei'].tags, ['vegetarisch']);
 });
 
 test('IDs sind eindeutig (Kategorien, Gruppen, Positionen)', () => {

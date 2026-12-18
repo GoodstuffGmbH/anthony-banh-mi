@@ -1,6 +1,5 @@
 ---
 import { Picture } from 'astro:assets';
-import Icon from './Icon.astro';
 import Prices from './Prices.astro';
 import Tags from './Tags.astro';
 import { image } from '../data';
@@ -17,32 +16,14 @@ const { item, lang } = Astro.props;
 const t = useT(lang);
 ---
 
-<article class="item">
-  {
-    item.image ? (
-      <Picture
-        src={image(item.image)}
-        alt={item.name[lang]}
-        widths={[320, 480, 640]}
-        sizes="(width < 45rem) 100vw, 320px"
-        formats={['avif', 'webp']}
-        loading="lazy"
-        class="photo"
-      />
-    ) : (
-      <span class="photo empty">
-        <Icon name="star" size={32} />
-        <span class="soon">{t.menu.photoSoon}</span>
-      </span>
-    )
-  }
+<article id={item.id} class="item">
   <div class="body">
     <header class="head">
       <h3>{item.name[lang]}</h3>
       <Prices prices={item.prices} {lang} />
     </header>
-    <Tags tags={item.tags} {lang} />
     {item.description && <p>{item.description[lang]}</p>}
+    <Tags tags={item.tags} {lang} />
     {
       item.allergens && (
         <p class="allergens">
@@ -51,48 +32,67 @@ const t = useT(lang);
       )
     }
   </div>
+  {
+    item.image && (
+      <Picture
+        src={image(item.image)}
+        alt={item.name[lang]}
+        widths={[96, 192, 288]}
+        sizes="(width < 40rem) 80px, 96px"
+        formats={['avif', 'webp']}
+        loading="lazy"
+        pictureAttributes={{ class: 'photo' }}
+      />
+    )
+  }
 </article>
 
 <style>
   .item {
-    display: grid;
-    align-content: start;
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 100%;
+    padding: var(--space-sm);
     background: var(--color-surface);
   }
 
-  .photo :global(img),
   .photo {
+    flex: 0 0 5rem;
+  }
+
+  .photo :global(img) {
+    display: block;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 1;
     object-fit: cover;
   }
 
-  /* Gleiche Fläche wie ein Foto, damit die Karten in einer Reihe bündig bleiben. */
-  .empty {
-    display: grid;
-    place-content: center;
-    justify-items: center;
-    gap: var(--space-xs);
-    background: var(--color-inverse);
-    color: var(--color-accent-on-inverse);
-  }
-
-  .soon {
-    font-size: var(--fs-small);
-    color: var(--cream-200);
+  @media (width >= 40rem) {
+    .photo {
+      flex-basis: 6rem;
+    }
   }
 
   .body {
     display: grid;
-    gap: var(--space-xs);
-    padding: var(--space-md);
+    flex: 1;
+    min-width: 0;
+    gap: var(--space-2xs);
+    font-size: var(--fs-small);
   }
 
   .head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: var(--space-sm);
+    gap: var(--space-2xs) var(--space-xs);
+  }
+
+  .head h3 {
+    font-size: clamp(1rem, 3.8vw, var(--fs-h3));
+    hyphens: none;
   }
 
   .allergens {

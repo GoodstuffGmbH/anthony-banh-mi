@@ -6,13 +6,14 @@ interface Props {
   lang: Lang;
   title: string;
   lead?: string;
+  compact?: boolean;
 }
 
-const { lang, title, lead } = Astro.props;
+const { lang, title, lead, compact = false } = Astro.props;
 const t = useT(lang);
 ---
 
-<section class="page-header inverse">
+<section class:list={['page-header', 'inverse', { compact }]}>
   <div class="container">
     <nav aria-label={t.a11y.breadcrumb}>
       <ol class="crumbs label" role="list">
@@ -29,6 +30,18 @@ const t = useT(lang);
 <style>
   .page-header {
     padding-block: var(--space-xl) var(--space-2xl);
+  }
+
+  .compact {
+    padding-block: var(--space-lg);
+  }
+
+  .compact .crumbs {
+    margin-bottom: var(--space-sm);
+  }
+
+  .compact .ornament {
+    display: none;
   }
 
   .crumbs {

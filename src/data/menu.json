@@ -8,13 +8,13 @@
     {
       "id": "snacks-lunch",
       "name": {
-        "de": "Snacks / Lunch",
-        "en": "Snacks / Lunch"
+        "de": "Bánh mì",
+        "en": "Bánh mì"
       },
       "image": "banhmi-schwein",
       "note": {
-        "de": "Basis bei jedem Bánh Mì: eingelegte Karotten, Gurken, eingelegter Rettich, Koriander, Jasmin-Zitronengras-Soße und scharfe Tamarind-Soße. Serviert auf speziell für uns gebackenem Elias Boulanger Baguette.",
-        "en": "Every bánh mì comes with: pickled carrots, cucumber, pickled radish, coriander, jasmine lemongrass sauce and spicy tamarind sauce. Served on a baguette baked especially for us by Elias Boulanger."
+        "de": "Die herzhaften Bánh mì kommen im Baguette von Elias Boulanger, mit Gurke, eingelegten Karotten und Rettich, Koriander, Jasmin-Zitronengras-Soße und scharfer Tamarind-Soße.",
+        "en": "Our savoury bánh mì come on baguettes from Elias Boulanger with cucumber, pickled carrots and radish, coriander, jasmine lemongrass sauce and spicy tamarind sauce."
       },
       "items": [
         {
@@ -24,7 +24,7 @@
             "en": "Bánh Mì Thịt Kho"
           },
           "description": {
-            "de": "Geschmorter Schweinebauch, vietnamesische Leberwurst nach Mamas Rezept",
+            "de": "Geschmorter Schweinebauch und vietnamesische Pastete nach Mamas Rezept",
             "en": "Braised pork belly and Vietnamese liver pâté made to Mum's recipe"
           },
           "prices": [
@@ -43,7 +43,7 @@
             "en": "Bánh Mì Gà"
           },
           "description": {
-            "de": "Saftig marinierte Hähnchenoberkeule",
+            "de": "Marinierte Hähnchenoberkeule",
             "en": "Juicy marinated chicken thigh"
           },
           "prices": [
@@ -55,40 +55,6 @@
           "allergens": null,
           "tags": []
         },
-        {
-          "id": "banh-mi-sua",
-          "name": {
-            "de": "Bánh Mì Sữa",
-            "en": "Bánh Mì Sữa"
-          },
-          "description": {
-            "de": "Mit gezuckerter Kondensmilch, ohne Basis",
-            "en": "With sweetened condensed milk, without the base"
-          },
-          "prices": [
-            {
-              "amount": 3.9
-            }
-          ],
-          "image": null,
-          "allergens": null,
-          "tags": ["suess"]
-        }
-      ],
-      "groups": []
-    },
-    {
-      "id": "vegan-vegetarisch",
-      "name": {
-        "de": "Vegan / Vegetarisch",
-        "en": "Vegan / Vegetarian"
-      },
-      "image": "banhmi-tofu",
-      "note": {
-        "de": "Basis bei jedem Bánh Mì: eingelegte Karotten, Gurken, eingelegter Rettich, Koriander, Jasmin-Zitronengras-Soße und scharfe Tamarind-Soße. Serviert auf speziell für uns gebackenem Elias Boulanger Baguette.",
-        "en": "Every bánh mì comes with: pickled carrots, cucumber, pickled radish, coriander, jasmine lemongrass sauce and spicy tamarind sauce. Served on a baguette baked especially for us by Elias Boulanger."
-      },
-      "items": [
         {
           "id": "banh-mi-tofu",
           "name": {
@@ -126,6 +92,25 @@
           "image": "banhmi-ei",
           "allergens": null,
           "tags": ["vegetarisch"]
+        },
+        {
+          "id": "banh-mi-sua",
+          "name": {
+            "de": "Bánh Mì Sữa",
+            "en": "Bánh Mì Sữa"
+          },
+          "description": {
+            "de": "Süßes Baguette mit gezuckerter Kondensmilch",
+            "en": "Sweet baguette with sweetened condensed milk"
+          },
+          "prices": [
+            {
+              "amount": 3.9
+            }
+          ],
+          "image": null,
+          "allergens": null,
+          "tags": ["suess"]
         }
       ],
       "groups": []
